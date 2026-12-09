@@ -1,0 +1,137 @@
+@import "tailwindcss";
+
+@theme {
+  --color-ivory: #FAF7F0;
+  --color-cream: #F3E9DD;
+  --color-blush: #F1DCDD;
+  --color-dusty-rose: #C58E91;
+  --color-muted-brown: #806B60;
+  --color-chocolate: #443631;
+
+  --font-serif: "Cormorant Garamond", Georgia, Cambria, serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-hand: "La Belle Aurore", cursive;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #FAF7F0;
+    color: #443631;
+    font-family: var(--font-sans);
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #FAF7F0;
+    background-image:
+      radial-gradient(ellipse at 18% 12%, rgba(241, 220, 221, 0.25) 0%, transparent 55%),
+      radial-gradient(ellipse at 85% 45%, rgba(243, 233, 221, 0.5) 0%, transparent 60%),
+      radial-gradient(ellipse at 25% 85%, rgba(241, 220, 221, 0.2) 0%, transparent 50%);
+  }
+}
+
+/* Subtle handmade paper grain overlay using inline SVG noise */
+.paper-grain {
+  position: relative;
+}
+
+.paper-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+  z-index: 1;
+}
+
+/* Faint lined stationery background */
+.ruled-paper {
+  background-color: #FAF7F0;
+  background-image:
+    linear-gradient(to right, transparent 44px, rgba(197, 142, 145, 0.26) 44px, rgba(197, 142, 145, 0.26) 45px, transparent 45px),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 35px,
+      rgba(128, 107, 96, 0.12) 35px,
+      rgba(128, 107, 96, 0.12) 36px
+    );
+  background-position: 0 18px;
+}
+
+/* Faint grid / graph journal paper */
+.grid-paper {
+  background-color: #FAF7F0;
+  background-image:
+    linear-gradient(to right, rgba(128, 107, 96, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(128, 107, 96, 0.07) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Subtle dotted journal paper */
+.dot-paper {
+  background-color: #F3E9DD;
+  background-image: radial-gradient(rgba(128, 107, 96, 0.18) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Natural layered paper shadows */
+.paper-shadow {
+  box-shadow:
+    0 1px 2px rgba(68, 54, 49, 0.05),
+    0 6px 18px rgba(68, 54, 49, 0.065),
+    0 16px 32px -12px rgba(68, 54, 49, 0.07);
+}
+
+.paper-shadow-soft {
+  box-shadow:
+    0 1px 3px rgba(68, 54, 49, 0.04),
+    0 8px 22px -6px rgba(68, 54, 49, 0.07);
+}
+
+.polaroid-shadow {
+  box-shadow:
+    0 2px 5px rgba(68, 54, 49, 0.08),
+    0 12px 28px -8px rgba(68, 54, 49, 0.14);
+}
+
+/* Imperfect hand-torn paper edge effect */
+.torn-edge-top {
+  clip-path: polygon(
+    0% 6px, 4% 2px, 9% 7px, 14% 1px, 19% 6px, 24% 3px, 30% 7px, 36% 2px,
+    42% 6px, 48% 1px, 53% 5px, 59% 2px, 65% 7px, 71% 2px, 77% 6px, 83% 1px,
+    89% 5px, 94% 2px, 100% 6px, 100% 100%, 0% 100%
+  );
+}
+
+.torn-edge-bottom {
+  clip-path: polygon(
+    0% 0%, 100% 0%, 100% calc(100% - 5px), 95% calc(100% - 1px), 90% calc(100% - 6px),
+    84% calc(100% - 2px), 78% calc(100% - 6px), 72% calc(100% - 1px), 66% calc(100% - 5px),
+    60% calc(100% - 2px), 54% calc(100% - 6px), 48% calc(100% - 1px), 42% calc(100% - 5px),
+    36% calc(100% - 2px), 30% calc(100% - 7px), 24% calc(100% - 2px), 18% calc(100% - 6px),
+    12% calc(100% - 1px), 6% calc(100% - 5px), 0% calc(100% - 2px)
+  );
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF7F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #D9C6BC;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #C58E91;
+}
